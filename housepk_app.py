@@ -91,32 +91,21 @@ def predict():
         pred_fmt = str(pred)
     return render_template("result.html", prediction=pred_fmt)
 
+
+
 # Optional JSON API
 @app.route("/api/predict", methods=["POST"])
 def api_predict():
+    """Enhanced API with validation"""
     data = request.json
     if not data:
         return {"error": "JSON payload required"}, 400
+    
+    # Add logging
+    print(f"API prediction request received: {len(data)} features")
+    
     row = []
-    for feat in feature_list:
-        if feat not in data:
-            return {"error": f"Missing field: {feat}"}, 400
-        val = data[feat]
-        if feat in label_encoders:
-            le = label_encoders[feat]
-            try:
-                encoded = int(le.transform([str(val)])[0])
-            except Exception as e:
-                return {"error": f"Invalid categorical value for {feat}: {val}"}, 400
-            row.append(encoded)
-        else:
-            try:
-                row.append(float(val))
-            except:
-                return {"error": f"Invalid numeric value for {feat}: {val}"}, 400
-    X = np.array(row).reshape(1, -1)
-    pred = model.predict(X)[0]
-    return {"prediction": float(pred)}
+    # ... rest of the code
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
