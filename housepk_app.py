@@ -47,6 +47,13 @@ def login():
         return f"Welcome {username}!"
     return render_template("login.html")
 
+
+# dashboard
+@app.route("/dashboard", methods=["GET"])
+def dashboard():
+    # Dashboard for users
+    stats = {"predictions": 100, "users": 50}
+    return render_template("dashboard.html", stats=stats)
 @app.route("/", methods=["GET"])
 def index():
     return render_template("index.html", feature_meta=feature_meta)
